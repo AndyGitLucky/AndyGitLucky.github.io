@@ -347,6 +347,44 @@
       hyphens: auto;
     }
 
+    .project-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      text-align: left;
+    }
+
+    .project-list li + li {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 177, 92, 0.12);
+    }
+
+    .project-list h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .project-list a {
+      color: var(--warm-2);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .project-list a:hover {
+      color: var(--text);
+    }
+
+    .project-list a:focus-visible {
+      outline: 2px solid var(--warm-2);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .project-list .copy {
+      margin: 8px 0 0;
+    }
+
     .tags {
       margin-top: 14px;
       display: flex;
@@ -486,7 +524,36 @@
     <section class="timeline-wrap">
       <div class="timeline-line" aria-hidden="true"></div>
 
-      <article class="entry right is-visible">
+      <article class="entry left is-visible">
+        <div class="year">2026</div>
+        <div class="entry-dot" aria-hidden="true"></div>
+        <div class="note">
+          <div class="label" data-i18n="projects_label">Selected projects</div>
+          <h2 data-i18n="projects_title">Applied AI &amp; Software Projects</h2>
+          <div class="role" data-i18n="projects_role">AI agents, retrieval, and data-driven web applications</div>
+          <ul class="project-list">
+            <li>
+              <h3><a href="https://github.com/AndyGitLucky/IncidentPilot">IncidentPilot</a></h3>
+              <p class="copy" data-i18n="incidentpilot_copy">Built an AI agent for diagnosing Kubernetes incidents in a local test cluster using LangGraph and MCP. Combines evidence validation, human-approved repairs, and recovery verification with reproducible benchmarks and observability.</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/AndyGitLucky/Objection">Objection</a></h3>
+              <p class="copy" data-i18n="objection_copy">Developed a RAG prototype for German statutes, starting with the BGB. Combines structure-aware parsing, hybrid lexical and semantic search, and source-cited answers with a FastAPI application and an audit interface.</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/AndyGitLucky/munich-radar" data-i18n="munichradar_name">Munich Radar</a></h3>
+              <p class="copy" data-i18n="munichradar_copy">Built and published a web application for Munich events. A Python pipeline collects, normalizes, deduplicates, and ranks official event listings; the interface adds maps, filters, saved events, and calendar exports. GitHub Actions automates updates and deployment.</p>
+            </li>
+          </ul>
+          <div class="tags">
+            <span class="tag">LangGraph / MCP</span>
+            <span class="tag">RAG / FastAPI</span>
+            <span class="tag">Python / GitHub Actions</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry right">
         <div class="year">2026</div>
         <div class="entry-dot" aria-hidden="true"></div>
         <div class="note">
@@ -690,6 +757,13 @@
         hero_eyebrow: "Interaktiver Lebenslauf",
         hero_meta: "München - Applied AI / ML Engineer - Hardware zu AI",
         hero_credit: "Created by me with the help of Codex",
+        projects_label: "Ausgewählte Projekte",
+        projects_title: "Applied AI &amp; Softwareprojekte",
+        projects_role: "KI-Agenten, Retrieval und datenbasierte Webanwendungen",
+        incidentpilot_copy: "Entwicklung eines KI-Agenten zur Diagnose von Kubernetes-Störungen in einem lokalen Testcluster mit LangGraph und MCP. Verbindet die Prüfung von Diagnosebelegen, menschlich freigegebene Reparaturen und die Kontrolle der Wiederherstellung mit reproduzierbaren Benchmarks und Observability.",
+        objection_copy: "Entwicklung eines RAG-Prototyps für deutsche Gesetzestexte, beginnend mit dem BGB. Verbindet strukturbewusstes Parsing, hybride lexikalische und semantische Suche sowie Antworten mit Quellenbelegen mit einer FastAPI-Anwendung und einer Audit-Oberfläche.",
+        munichradar_name: "München Radar",
+        munichradar_copy: "Entwicklung und Veröffentlichung einer Webanwendung für Münchner Veranstaltungen. Eine Python-Pipeline sammelt und normalisiert offizielle Termine, führt Dubletten zusammen und bewertet die Ergebnisse. Die Oberfläche bietet Karte, Filter, Merkliste und Kalenderexporte; GitHub Actions automatisiert Aktualisierung und Deployment.",
         autoresearch_label: "Modellverbesserung",
         autoresearch_title: "Verbesserung des CNN-Modells der ONNX-Online-Demo",
         autoresearch_role: "Iterative Verfeinerung durch einen autonomen Agenten, Evaluation und forschungsgeleitetes Tuning",
@@ -755,6 +829,13 @@
         hero_eyebrow: "Interactive CV",
         hero_meta: "Munich - Applied AI / ML Engineer - Hardware to AI",
         hero_credit: "Created by me with the help of Codex",
+        projects_label: "Selected projects",
+        projects_title: "Applied AI &amp; Software Projects",
+        projects_role: "AI agents, retrieval, and data-driven web applications",
+        incidentpilot_copy: "Built an AI agent for diagnosing Kubernetes incidents in a local test cluster using LangGraph and MCP. Combines evidence validation, human-approved repairs, and recovery verification with reproducible benchmarks and observability.",
+        objection_copy: "Developed a RAG prototype for German statutes, starting with the BGB. Combines structure-aware parsing, hybrid lexical and semantic search, and source-cited answers with a FastAPI application and an audit interface.",
+        munichradar_name: "Munich Radar",
+        munichradar_copy: "Built and published a web application for Munich events. A Python pipeline collects, normalizes, deduplicates, and ranks official event listings; the interface adds maps, filters, saved events, and calendar exports. GitHub Actions automates updates and deployment.",
         autoresearch_label: "Model improvement",
         autoresearch_title: "Improving the CNN model behind the ONNX online demo",
         autoresearch_role: "Iterative refinement through an autonomous agent, evaluation, and research-guided tuning",
