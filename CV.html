@@ -347,42 +347,20 @@
       hyphens: auto;
     }
 
-    .project-list {
-      list-style: none;
-      margin: 18px 0 0;
-      padding: 0;
-      text-align: left;
-    }
-
-    .project-list li + li {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255, 177, 92, 0.12);
-    }
-
-    .project-list h3 {
-      margin: 0;
-      font-size: 1rem;
-    }
-
-    .project-list a {
-      color: var(--warm-2);
+    .note h2 a {
       text-decoration: underline;
+      text-decoration-color: var(--line);
       text-underline-offset: 4px;
     }
 
-    .project-list a:hover {
-      color: var(--text);
+    .note h2 a:hover {
+      color: var(--warm-2);
     }
 
-    .project-list a:focus-visible {
+    .note h2 a:focus-visible {
       outline: 2px solid var(--warm-2);
       outline-offset: 4px;
       border-radius: 2px;
-    }
-
-    .project-list .copy {
-      margin: 8px 0 0;
     }
 
     .tags {
@@ -528,27 +506,49 @@
         <div class="year">2026</div>
         <div class="entry-dot" aria-hidden="true"></div>
         <div class="note">
-          <div class="label" data-i18n="projects_label">Selected projects</div>
-          <h2 data-i18n="projects_title">Applied AI &amp; Software Projects</h2>
-          <div class="role" data-i18n="projects_role">AI agents, retrieval, and data-driven web applications</div>
-          <ul class="project-list">
-            <li>
-              <h3><a href="https://github.com/AndyGitLucky/IncidentPilot">IncidentPilot</a></h3>
-              <p class="copy" data-i18n="incidentpilot_copy">Built an AI agent for diagnosing Kubernetes incidents in a local test cluster using LangGraph and MCP. Combines evidence validation, human-approved repairs, and recovery verification with reproducible benchmarks and observability.</p>
-            </li>
-            <li>
-              <h3><a href="https://github.com/AndyGitLucky/Objection">Objection</a></h3>
-              <p class="copy" data-i18n="objection_copy">Developed a RAG prototype for German statutes, starting with the BGB. Combines structure-aware parsing, hybrid lexical and semantic search, and source-cited answers with a FastAPI application and an audit interface.</p>
-            </li>
-            <li>
-              <h3><a href="https://github.com/AndyGitLucky/munich-radar" data-i18n="munichradar_name">Munich Radar</a></h3>
-              <p class="copy" data-i18n="munichradar_copy">Built and published a web application for Munich events. A Python pipeline collects, normalizes, deduplicates, and ranks official event listings; the interface adds maps, filters, saved events, and calendar exports. GitHub Actions automates updates and deployment.</p>
-            </li>
-          </ul>
+          <div class="label" data-i18n="incidentpilot_label">AI operations</div>
+          <h2><a href="https://github.com/AndyGitLucky/IncidentPilot">IncidentPilot</a></h2>
+          <div class="role" data-i18n="incidentpilot_role">Kubernetes diagnosis, controlled repairs, and evaluation</div>
+          <div class="copy" data-i18n="incidentpilot_copy">Built an AI agent for diagnosing Kubernetes incidents in a local test cluster using LangGraph and MCP. Combines evidence validation, human-approved repairs, and recovery verification with reproducible benchmarks and observability.</div>
           <div class="tags">
-            <span class="tag">LangGraph / MCP</span>
-            <span class="tag">RAG / FastAPI</span>
-            <span class="tag">Python / GitHub Actions</span>
+            <span class="tag">langgraph</span>
+            <span class="tag">mcp</span>
+            <span class="tag">kubernetes</span>
+            <span class="tag" data-i18n="tag_evaluation">evaluation</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry right">
+        <div class="year">2026</div>
+        <div class="entry-dot" aria-hidden="true"></div>
+        <div class="note">
+          <div class="label" data-i18n="objection_label">Evidence-based retrieval</div>
+          <h2><a href="https://github.com/AndyGitLucky/Objection">Objection</a></h2>
+          <div class="role" data-i18n="objection_role">Legal RAG, hybrid search, and source-cited answers</div>
+          <div class="copy" data-i18n="objection_copy">Developed a RAG prototype for German statutes, starting with the BGB. Combines structure-aware parsing, hybrid lexical and semantic search, and source-cited answers with a FastAPI application and an audit interface.</div>
+          <div class="tags">
+            <span class="tag">rag</span>
+            <span class="tag">hybrid search</span>
+            <span class="tag">fastapi</span>
+            <span class="tag">embeddings</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry left">
+        <div class="year">2026</div>
+        <div class="entry-dot" aria-hidden="true"></div>
+        <div class="note">
+          <div class="label" data-i18n="munichradar_label">Data-driven web application</div>
+          <h2><a href="https://github.com/AndyGitLucky/munich-radar" data-i18n="munichradar_name">Munich Radar</a></h2>
+          <div class="role" data-i18n="munichradar_role">Event discovery, ranking, maps, and automated updates</div>
+          <div class="copy" data-i18n="munichradar_copy">Built and published a web application for Munich events. A Python pipeline collects, normalizes, deduplicates, and ranks official event listings; the interface adds maps, filters, saved events, and calendar exports. GitHub Actions automates updates and deployment.</div>
+          <div class="tags">
+            <span class="tag">python</span>
+            <span class="tag">javascript</span>
+            <span class="tag" data-i18n="tag_pipeline">pipeline</span>
+            <span class="tag">github actions</span>
           </div>
         </div>
       </article>
@@ -757,9 +757,12 @@
         hero_eyebrow: "Interaktiver Lebenslauf",
         hero_meta: "München - Applied AI / ML Engineer - Hardware zu AI",
         hero_credit: "Created by me with the help of Codex",
-        projects_label: "Ausgewählte Projekte",
-        projects_title: "Applied AI &amp; Softwareprojekte",
-        projects_role: "KI-Agenten, Retrieval und datenbasierte Webanwendungen",
+        incidentpilot_label: "KI-Betrieb",
+        incidentpilot_role: "Kubernetes-Diagnose, kontrollierte Reparaturen und Evaluation",
+        objection_label: "Beleggestütztes Retrieval",
+        objection_role: "Juristisches RAG, hybride Suche und Antworten mit Quellenbelegen",
+        munichradar_label: "Datenbasierte Webanwendung",
+        munichradar_role: "Veranstaltungssuche, Bewertung, Karte und automatische Updates",
         incidentpilot_copy: "Entwicklung eines KI-Agenten zur Diagnose von Kubernetes-Störungen in einem lokalen Testcluster mit LangGraph und MCP. Verbindet die Prüfung von Diagnosebelegen, menschlich freigegebene Reparaturen und die Kontrolle der Wiederherstellung mit reproduzierbaren Benchmarks und Observability.",
         objection_copy: "Entwicklung eines RAG-Prototyps für deutsche Gesetzestexte, beginnend mit dem BGB. Verbindet strukturbewusstes Parsing, hybride lexikalische und semantische Suche sowie Antworten mit Quellenbelegen mit einer FastAPI-Anwendung und einer Audit-Oberfläche.",
         munichradar_name: "München Radar",
@@ -829,9 +832,12 @@
         hero_eyebrow: "Interactive CV",
         hero_meta: "Munich - Applied AI / ML Engineer - Hardware to AI",
         hero_credit: "Created by me with the help of Codex",
-        projects_label: "Selected projects",
-        projects_title: "Applied AI &amp; Software Projects",
-        projects_role: "AI agents, retrieval, and data-driven web applications",
+        incidentpilot_label: "AI operations",
+        incidentpilot_role: "Kubernetes diagnosis, controlled repairs, and evaluation",
+        objection_label: "Evidence-based retrieval",
+        objection_role: "Legal RAG, hybrid search, and source-cited answers",
+        munichradar_label: "Data-driven web application",
+        munichradar_role: "Event discovery, ranking, maps, and automated updates",
         incidentpilot_copy: "Built an AI agent for diagnosing Kubernetes incidents in a local test cluster using LangGraph and MCP. Combines evidence validation, human-approved repairs, and recovery verification with reproducible benchmarks and observability.",
         objection_copy: "Developed a RAG prototype for German statutes, starting with the BGB. Combines structure-aware parsing, hybrid lexical and semantic search, and source-cited answers with a FastAPI application and an audit interface.",
         munichradar_name: "Munich Radar",
